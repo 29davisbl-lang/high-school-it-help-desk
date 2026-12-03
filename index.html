@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Help Desk — Admin</title>
+  <style>
+    :root { --navy:#17233a; --blue:#3568c9; --sky:#edf4ff; --green:#278052; --orange:#d88434; --red:#c84d4d; --ink:#202736; --muted:#697386; --line:#dde3ec; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,Segoe UI,sans-serif; color:var(--ink); background:#f5f7fb; }
+    .shell { min-height:100vh; display:grid; grid-template-columns:230px 1fr; }
+    aside { background:var(--navy); color:white; padding:24px 18px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; margin-bottom:38px; }
+    .brand-mark { width:38px; height:38px; border-radius:9px; background:#fff; color:var(--navy); display:grid; place-items:center; font-size:20px; }
+    nav a { display:flex; align-items:center; gap:11px; color:#bcc7da; text-decoration:none; padding:11px 12px; border-radius:7px; margin:4px 0; }
+    nav a.active, nav a:hover { background:#273650; color:white; }
+    main { padding:28px 34px 40px; }
+    header { display:flex; justify-content:space-between; align-items:center; margin-bottom:25px; }
+    h1 { margin:0; font-size:28px; }
+    .subtitle { color:var(--muted); margin-top:5px; }
+    .admin { display:flex; align-items:center; gap:10px; }
+    .avatar { width:38px; height:38px; border-radius:50%; background:#dce6f8; display:grid; place-items:center; font-weight:700; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:22px; }
+    .stat { background:white; border:1px solid var(--line); border-radius:10px; padding:18px; }
+    .stat-label { color:var(--muted); font-size:13px; }
+    .stat-value { font-size:30px; font-weight:750; margin:8px 0 4px; }
+    .trend { font-size:12px; color:var(--green); }
+    .grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,.8fr); gap:18px; }
+    .card { background:white; border:1px solid var(--line); border-radius:10px; }
+    .card-head { display:flex; justify-content:space-between; align-items:center; padding:17px 20px; border-bottom:1px solid var(--line); }
+    .card-head h2 { margin:0; font-size:16px; }
+    button { border:0; border-radius:7px; background:var(--blue); color:white; padding:9px 12px; cursor:pointer; }
+    button.secondary { background:white; color:var(--ink); border:1px solid var(--line); }
+    table { width:100%; border-collapse:collapse; }
+    th { text-align:left; color:var(--muted); font-size:12px; padding:12px 20px; border-bottom:1px solid var(--line); }
+    td { padding:14px 20px; border-bottom:1px solid #edf0f5; font-size:13px; }
+    tr:last-child td { border-bottom:0; }
+    .ticket { font-weight:700; color:var(--blue); }
+    .status { display:inline-block; border-radius:20px; padding:5px 9px; font-size:11px; font-weight:700; }
+    .open { background:#e9f1ff; color:#3568c9; }.progress { background:#fff1df; color:#b36b21; }.resolved { background:#e5f4ec; color:#278052; }
+    .priority { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:7px; }.high { background:var(--red); }.medium { background:var(--orange); }.low { background:var(--green); }
+    .activity { padding:6px 20px 14px; }
+    .activity-item { display:grid; grid-template-columns:34px 1fr; gap:10px; padding:12px 0; border-bottom:1px solid #edf0f5; }
+    .activity-item:last-child { border-bottom:0; }
+    .activity-icon { width:34px; height:34px; border-radius:8px; background:var(--sky); display:grid; place-items:center; }
+    .activity p { margin:0 0 4px; font-size:13px; }.activity time { color:var(--muted); font-size:11px; }
+    @media (max-width:1000px) { .stats { grid-template-columns:repeat(2,1fr); }.grid { grid-template-columns:1fr; } }
+    @media (max-width:700px) { .shell { grid-template-columns:1fr; } aside { display:none; } main { padding:20px 16px; }.stats { grid-template-columns:1fr 1fr; } table { display:block; overflow-x:auto; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand"><div class="brand-mark">IT</div> Help Desk</div>
+      <nav>
+        <a href="#">⌂ <span>Overview</span></a>
+        <a href="#tickets">▣ <span>Tickets</span></a>
+        <a href="#">♙ <span>Users</span></a>
+        <a href="#">▤ <span>Devices</span></a>
+        <a href="#">↺ <span>Repairs</span></a>
+        <a class="active" href="#">⚙ <span>Admin</span></a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <div><h1>Admin Dashboard</h1><div class="subtitle">Monitor support activity and manage help desk operations</div></div>
+        <div class="admin"><div><strong>Jordan Lee</strong><br><small class="subtitle">Administrator</small></div><div class="avatar">JL</div></div>
+      </header>
+
+      <section class="stats">
+        <div class="stat"><div class="stat-label">Open tickets</div><div class="stat-value">24</div><div class="trend">↑ 8% from last week</div></div>
+        <div class="stat"><div class="stat-label">In progress</div><div class="stat-value">11</div><div class="trend">3 assigned today</div></div>
+        <div class="stat"><div class="stat-label">Resolved today</div><div class="stat-value">18</div><div class="trend">↑ 12% today</div></div>
+        <div class="stat"><div class="stat-label">Devices in repair</div><div class="stat-value">7</div><div class="trend">2 ready for pickup</div></div>
+      </section>
+
+      <section class="grid">
+        <div class="card" id="tickets">
+          <div class="card-head"><h2>Recent tickets</h2><button>+ New ticket</button></div>
+          <table>
+            <thead><tr><th>Ticket</th><th>Request</th><th>Priority</th><th>Status</th><th>Technician</th></tr></thead>
+            <tbody>
+              <tr><td class="ticket">#1048</td><td>Projector not connecting</td><td><span class="priority high"></span>High</td><td><span class="status open">Open</span></td><td>M. Chen</td></tr>
+              <tr><td class="ticket">#1047</td><td>Student laptop repair</td><td><span class="priority medium"></span>Medium</td><td><span class="status progress">In progress</span></td><td>A. Patel</td></tr>
+              <tr><td class="ticket">#1046</td><td>Wi-Fi access issue</td><td><span class="priority low"></span>Low</td><td><span class="status resolved">Resolved</span></td><td>J. Lee</td></tr>
+              <tr><td class="ticket">#1045</td><td>Chromebook charger missing</td><td><span class="priority medium"></span>Medium</td><td><span class="status progress">In progress</span></td><td>M. Chen</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Recent activity</h2><button class="secondary">View all</button></div>
+          <div class="activity">
+            <div class="activity-item"><div class="activity-icon">✓</div><div><p><strong>M. Chen</strong> resolved #1046</p><time>12 minutes ago</time></div></div>
+            <div class="activity-item"><div class="activity-icon">+</div><div><p><strong>A. Patel</strong> created #1048</p><time>38 minutes ago</time></div></div>
+            <div class="activity-item"><div class="activity-icon">▤</div><div><p>Device <strong>CB-2041</strong> moved to repair</p><time>1 hour ago</time></div></div>
+            <div class="activity-item"><div class="activity-icon">♙</div><div><p><strong>Jordan Lee</strong> added a technician</p><time>3 hours ago</time></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
